@@ -1,0 +1,13 @@
+Install bosch , Simulador de So boot sector:
+sudo apt-get update && sudo apt-get install bochs bochs-sdl
+
+
+2. Install QEMU by Distribution
+
+• Debian / Ubuntu: sudo apt update && sudo apt install qemu-system 
+(or qemu-kvm with libvirt-daemon-system, libvirt-clients, and virt-manager for a GUI/management stack). See QEMU for additional package options.
+• Arch Linux: sudo pacman -S qemu.
+• Fedora: sudo dnf install @virtualization.
+• RHEL / CentOS: sudo yum install qemu-kvm.
+• SUSE: sudo zypper install qemu.
+• Gentoo: sudo emerge --ask app-emulation/qemu
