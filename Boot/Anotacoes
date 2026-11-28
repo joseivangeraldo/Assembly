@@ -1,5 +1,8 @@
-Install bosch , Simulador de So boot sector:
+Install bosch , Simulador de SO boot sector:
 sudo apt-get update && sudo apt-get install bochs bochs-sdl
+
+INSTALL NASM
+$sudo apt-get install nasm
 
 
 2. Install QEMU by Distribution
@@ -11,3 +14,96 @@ sudo apt-get update && sudo apt-get install bochs bochs-sdl
 • RHEL / CentOS: sudo yum install qemu-kvm.
 • SUSE: sudo zypper install qemu.
 • Gentoo: sudo emerge --ask app-emulation/qemu
+
+ivan_geraldo@cloudshell:~ (myproject74067)$ qemu-system-x86_64 --version
+QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)
+Copyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers
+
+sudo apt update && sudo apt install -y qemu-system-x86 qemu-utils
+
+ivan_geraldo@cloudshell:~/Assembly/Boot (myproject74067)$ nasm boot sect.asm -f bin -o boot sect.bin
+boot: fatal: more than one input file specified: sect.asm
+
+ivan_geraldo@cloudshell:~/Assembly/Boot (myproject74067)$ nasm boot_sect.asm -f bin -o boot sect.bin
+boot_sect.asm: fatal: more than one input file specified: sect.bin
+
+ivan_geraldo@cloudshell:~/Assembly/Boot (myproject74067)$ nasm boot_sect.asm -f bin -o boot_sect.bin
+ivan_geraldo@cloudshell:~/Assembly/Boot (myproject74067)$ ls
+Anotacoes  boot  boot.asm  boot.o  boot_sect.asm  boot_sect.bin  boot_sect_simple.asm  boot_sect_simple.bin
+
+
+
+-drive format=raw,file=boot_sect.bin
+
+qemu-system-x86_64 -display curses -drive format=raw,file=boot_sect.bin
+qemu-system-x86_64 -display vnc=:0 -drive format=raw,file=boot_sect.bin
+qemu-system-x86_64 -display sdl -drive format=raw,file=boot_sect.bin
+
+qemu-system-i386 -display curses -drive format=raw,file=boot_simple_message.bin
+
+qemu-system-x86_64 -display curses -drive format=raw,file=boot_simple_messaget.bin
+
+If we’d like to see more easily exactly what bytes the assembler created, we can run
+the following command, which displays the binary contents of the file in an easy-to-read
+hexadecimal format:
+$od -t x1 -A n boot sect.bin
+
+ivan_geraldo@cloudshell:~/Assembly/Boot (myproject74067)$ od -t x1 -A n boot sect.bin
+ 7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+ 02 00 3e 00 01 00 00 00 00 10 40 00 00 00 00 00
+ 40 00 00 00 00 00 00 00 18 12 00 00 00 00 00 00
+ 00 00 00 00 40 00 38 00 02 00 40 00 03 00 02 00
+ 01 00 00 00 04 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 40 00 00 00 00 00 00 00 40 00 00 00 00 00
+ b0 00 00 00 00 00 00 00 b0 00 00 00 00 00 00 00
+ 00 10 00 00 00 00 00 00 01 00 00 00 05 00 00 00
+ 00 10 00 00 00 00 00 00 00 10 40 00 00 00 00 00
+ 00 10 40 00 00 00 00 00 00 02 00 00 00 00 00 00
+ 00 02 00 00 00 00 00 00 00 10 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+ b4 0e b0 41 cd 10 fe c0 3c 5b 74 04 cd 10 eb f6
+ eb fe 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 55 aa
+ 00 2e 73 68 73 74 72 74 61 62 00 2e 74 65 78 74
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+*
+ 00 00 00 00 00 00 00 00 0b 00 00 00 01 00 00 00
+ 06 00 00 00 00 00 00 00 00 10 40 00 00 00 00 00
+ 00 10 00 00 00 00 00 00 00 02 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 10 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 01 00 00 00 03 00 00 00
+ 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 00 12 00 00 00 00 00 00 11 00 00 00 00 00 00 00
+ 00 00 00 00 00 00 00 00 01 00 00 00 00 00 00 00
+
+
+1.Use -display curses ou -nographic:Modo texto no terminal.Se você estiver em terminal puro (TTY), SSH ou não precisar de janela gráfica, rode o QEMU com -display curses (exibe a saída de texto/VGA no terminal) ou -nographic (sem interface gráfica, ideal para console serial).Verification: O QEMU inicia sem gtk initialization failed e mostra a saída do sistema/boot diretamente no terminal.2.Teste -display sdl ou -display vnc:Janela gráfica alternativa.Se quiser janela gráfica sem usar GTK, tente -display sdl (se o SDL estiver instalado) ou -display vnc=:0 para conectar depois com um cliente VNC.Verification: O comando não retorna gtk initialization failed e abre a janela SDL ou aguarda conexão VNC na porta 5900.
+
+Booting from DVD/CD...
+             Boot failed: Could not read from CDROM (code 0003)
+             Booting from ROM...
+             iPXE (PCI 00:03.0) starting execution...ok
+             iPXE initialising devices...ok
+
+
+
+             iPXE 1.21.1+git-20220113.fbbdc3926-0ubuntu2 -- Open Source Network Boot Firmware
+              -- https://ipxe.org
+             Features: DNS HTTP HTTPS iSCSI NFS TFTP VLAN AoE ELF MBOOT PXE bzImage Menu PXEX
+             T
+
+             net0: 52:54:00:12:34:56 using 82540em on 0000:00:03.0 (Ethernet) [open]
+               [Link:up, TX:0 TXE:0 RX:0 RXE:0]
+             Configuring (net0 52:54:00:12:34:56)...... ok
+             net0: 10.0.2.15/255.255.255.0 gw 10.0.2.2
+             net0: fec0::5054:ff:fe12:3456/64 gw fe80::2
+             net0: fe80::5054:ff:fe12:3456/64
+             Nothing to boot: No such file or directory (https://ipxe.org/2d03e13b)
+             No more network devices
+
+             No bootable device.
+
+
