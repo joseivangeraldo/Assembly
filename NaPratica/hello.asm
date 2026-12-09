@@ -14,7 +14,7 @@ global _start       ;;tem de ter obrigatorio
 
 _start:     ;;ponto de entrada "LABEL"
 
-    mov EAX, 0x4    ;;move alguma coisa para saida padrao
+    mov EAX, 0x4    ;;move alguma coisa para SAIDA PADRAO
     mov EBX, 0x1    ;; eax e ebx são pareados
     mov ECX, msg
     mov EDX, tam
