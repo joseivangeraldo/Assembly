@@ -142,3 +142,108 @@ USAR APLICAÇÃO WEB, COM GOOGLE CLOULD:
 $ cd `mktemp -d` \
     && echo '<html><body>Hello World</body></html>' >./index.html \
     && python -m http.server 8080
+
+
+
+
+Checking It in GDB
+After stepping past the int 0x80 instruction (using nexti or ni), inspect eax:
+
+Plaintext
+(gdb) ni
+(gdb) info registers eax
+Or print it directly in decimal or hex:
+
+Plaintext
+(gdb) print $eax
+(gdb) print /x $eax
+
+Plaintext
+(gdb) shell clear
+
+
+On modern PCs (Linux/Windows), your program cannot write directly to hardware I/O ports (in/out instructions or memory-mapped registers) unless the operating system grants permission—and even then, modern PCs mostly use PCI/PCIe memory-mapped I/O rather than legacy ISA port numbers.
+
+How you access ports depends on your OS and whether you mean x86 I/O ports (in/out) or serial/parallel/USB ports.
+
+1. x86 I/O Ports (in / out) on Linux
+In assembly (nasm), in and out use DX for the 16-bit port address and AL / AX / EAX for the data:
+
+NASM
+section .text
+    global _start
+
+_start:
+    mov dx, 0x3F8      ; example: COM1 base port
+    mov al, 'A'        ; byte to send
+    out dx, al         ; write AL to port DX
+
+    mov eax, 1         ; sys_exit
+    xor ebx, ebx
+    int 0x80
+Running out or in in user space triggers a Segmentation Fault (SIGSEGV) unless your process has I/O privilege:
+
+Request I/O privilege in C before calling assembly (as root / sudo):
+Call ioperm(from, num, turn_on) for ports 0x000–0x3FF, or iopl(3) for all 65,536 ports, then run with sudo ./program.
+
+Modern alternative: Use Linux kernel drivers, /dev/port, or userspace frameworks (like libusb, spidev, or uio) instead of raw port I/O.
+
+2. Serial / COM Ports (RS-232 / USB-to-Serial)
+If you want to send/receive data over a serial port or USB-to-serial adapter, use the OS serial API rather than raw 0x3F8 port instructions:
+
+Linux: Open /dev/ttyS0 (hardware serial) or /dev/ttyUSB0 / /dev/ttyACM0 (USB serial) via open(), write(), read(), and termios (or call sys_open / sys_write / sys_close from assembly).
+
+Windows: Open COM3 (or \\.\COM10 for COM10+) using CreateFileA / WriteFile / ReadFile from the Win32 API.
+
+3. Checking Your Setup in GDB or Shell
+List serial devices on Linux: ls -l /dev/ttyS* /dev/ttyUSB* /dev/ttyACM*
+
+Test with sudo: If testing ioperm/iopl, run sudo gdb ./program so the debugger has the same privileges as your process.
+
+Hardware & OS Stability Risk
+Writing arbitrary values to hardware I/O ports as root can lock up the system, corrupt disk or display state, or damage connected hardware. Only write to documented addresses for your target device.
+
+
+A Segmentation fault (SIGSEGV) happens when the CPU blocks a memory or privileged instruction access. When running port_out (out dx, al), the most common cause—even with sudo—is that the process does not yet have I/O privilege (IOPL) granted to execute out instructions in user space.
+
+1. Why out dx, al Causes a Segmentation Fault
+No automatic I/O privilege on out: Simply running sudo ./port_out makes your user ID root, but the CPU still blocks in and out instructions in ring 3 unless your task's I/O permission bitmap (ioperm) or I/O privilege level (iopl) allows those ports.
+
+Invalid or unmapped port / hardware access: Writing to an unmapped or restricted I/O port or triggering a general protection / bus fault can surface as a fault or crash depending on kernel/security settings.
+
+2. Find the Exact Failing Instruction in GDB
+Run the program under GDB and let it hit the fault so you see the exact instruction where SIGSEGV occurs:
+
+Bash
+gdb ./port_out
+Inside (gdb):
+
+Plaintext
+(gdb) run
+(gdb) info registers rip
+(gdb) x/5i $rip - 6
+info registers rip: Shows the instruction pointer address where the fault happened.
+
+x/5i: Disassembles instructions around the crash point so you can confirm whether it stopped right on out dx, al or on a different instruction.
+
+3. Ways to Fix or Test Safely
+Grant I/O permission first (for port I/O experiments): Call iopl(3) (or ioperm(0x3f8, 8, 1) for COM1) in a small C wrapper or startup routine before running the out instruction, and run with sudo:
+
+C
+#include <sys/io.h>
+
+extern void asm_port_out(void);
+
+int main(void) {
+    if (iopl(3) != 0) {
+        perror("iopl");
+        return 1;
+    }
+    asm_port_out();
+    return 0;
+}
+(Make asm_port_out global in NASM, omit _start when linking with gcc, and assemble with nasm -f elf64 -g -F dwarf.)
+
+Use serial device nodes instead of raw ports: For serial/COM communication on Linux, open /dev/ttyS0 or /dev/ttyUSB0 via system calls or C file I/O rather than out dx, al.
+
+Verify your basic program first: Run the write example (hello_port) without out to confirm assembling, linking, and running work cleanly on your machine before debugging port access.

@@ -1,4 +1,4 @@
-; Simple NASM x86_64 hello world
+syscall; Simple NASM x86_64 hello world
 section .data
   msg db "Hello, NASM world!", 10
   len equ $ - msg
