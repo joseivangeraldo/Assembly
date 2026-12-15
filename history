@@ -450,3 +450,206 @@
   503  ls
   504  edit chapter3.s
   505  history
+
+
+    1  ls
+    2  clear
+    3  docker ps
+    4  sudo docker ps
+    5  ls
+    6  mkdir Projects
+    7  ls
+    8  clear
+    9  docker ps
+   10  sudo docker ps
+   11  clear
+   12  df -h
+   13  ls
+   14  docker ps
+   15  sudo docker ps
+   16  sudo docker ps -a
+   17  docker images
+   18  sudo docker images
+   19  exit
+   20  ls
+   21  cd Projects/
+   22  ls
+   23  nano
+   24  clear
+   25  vim
+   26  clear
+   27  python
+   28  python3
+   29  clear
+   30  java
+   31  javac
+   32  clear
+   33  nasm
+   34  sudo apt install nasm
+   35  clear
+   36  nams
+   37  nasm -v
+   38  clear
+   39  git clone https://github.com/joseivangeraldo/Assembly.git
+   40  cd Assembly/
+   41  clear
+   42  ls
+   43  cd Ebook/
+   44  ls
+   45  ./hello
+   46  cd ..
+   47  ls
+   48  ./teste
+   49  nano teste.c
+   50  clear
+   51  ls
+   52  cd nasm/
+   53  ls
+   54  ./hello
+   55  nano hello.asm
+   56  nano Anotacoes
+   57  cd ..
+   58  cd Reverse/
+   59  ls
+   60  ./chall
+   61  ./chall1
+   62  ./chall2
+   63  ./chall3
+   64  clear
+   65  gdb -q ./chall1
+   66  sudo apt install gdb
+   67  clear
+   68  qemu
+   69  clear
+   70  gdb
+   71  clear
+   72  gdb -q ./chall1
+   73  objdump ./chall1
+   74  objdump -M intel -d chall1
+   75  objdump -M intel -d ./chall1
+   76  sudo apt install binutils
+   77  objdump -M intel -d ./chall1
+   78  objdump -M intel -d ./chall2
+   79  ls
+   80  cd ..
+   81  cd Pentester/
+   82  clear
+   83  ls
+   84  cd ..
+   85  cd ..]
+   86  cd ..
+   87  clear
+   88  git clone https://github.com/joseivangeraldo/Docker.git
+   89  clear
+   90  docker ps
+   91  sudo apt install docker.io
+   92  clear
+   93  cd Docker/
+   94  clear
+   95  ls
+   96  cd compose/
+   97  ls
+   98  cd terceiro/
+   99  ls
+  100  nano docker-compose.yaml
+  101  clear
+  102  docker ps
+  103  sudo docker ps
+  104  clear
+  105  docker-compose up
+  106  sudo docker-compose up
+  107  sudo apt install docker-compose
+  108  clear
+  109  sudo docker-compose up
+  110  ls
+  111  exit
+  112  clear
+  113  ls
+  114  nasm -v
+  115  gdb
+  116  clear
+  117  sudo apt install -y nano
+  118  nano
+  119  clear
+  120  git clone https://github.com/joseivangeraldo/Assembly.git
+  121  clea
+  122  clear
+  123  ls
+  124  cd Assembly/
+  125  ls
+  126  cd nasm
+  127  ls
+  128  clear
+  129  ls
+  130  clear
+  131  gdb ./hello -q
+  132  ls
+  133  nano hello.asm
+  134  clear
+  135  ls
+  136  nano easycall.asm
+  137  nano easyscall.asm
+  138  nano eatsyscall.asm
+  139  clear
+  140  ls
+  141  cd ..
+  142  ls
+  143  cd Pentester/
+  144  ls
+  145  clear
+  146  gdb ./HelloWorld -q
+  147  ls
+  148  gdb ./Loops -q
+  149  clear
+  150  ls
+  151  clear
+  152  nano Loops.asm
+  153  ls
+  154  nano Loops.nasm
+  155  clear
+  156  gdb ./Loops -q
+  157  cd ..
+  158  ls
+  159  nano Anotacoes
+  160  ./git_auto.sh
+  161  clear
+  162  ls
+  163  cd ..
+  164  cd Assembly/
+  165  ls
+  166  clear
+  167  ls
+  168  cd NaPratica/
+  169  ls
+  170  nano WorkingWithNasm
+  171  clear
+  172  cd ..
+  173  git add .
+  174  git commit -m "alterei"
+  175  git config --global --edit
+  176  git commit -m "alterei"
+  177  git push
+  178  clear
+  179  ls
+  180  cd Assembly/
+  181  ls
+  182  clear
+  183  ls
+  184  cd nasm
+  185  clear
+  186  ls
+  187  gdb ./eatsyscall -q
+  188  clear
+  189  ls
+  190  cd..
+  191  cd ..
+  192  clear
+  193  ls
+  194  cd Pentester/
+  195  ls
+  196  cd ..
+  197  cd Gas/
+  198  ls
+  199  history
+  200  clear
+  201  history
